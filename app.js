@@ -52,7 +52,7 @@ $('#add').onclick=async()=>{
   const ar=num($('#ar').value),date=$('#date').value,k=(await db.sets.where('[exercise+date]').equals([n,date]).count())+1;
   await db.sets.add({id:crypto.randomUUID(),date,exercise:n,set:k,weight:num($('#w').value),reps,side:$('#side').value,failed:+$('#f').checked,assisted:+($('#a').checked||ar>0),assisted_reps:ar>0?ar:null,effort_pct:null,notes:$('#n').value,updated:Date.now()});
   ['f','a'].forEach(i=>$('#'+i).checked=false);$('#ar').value='';$('#n').value='';$('#r').value='';$('#newname').value='';$('#mgn').value='';
-  msg('Set added.');await loadEx();$('#ex').value=n;setMg();await onEx();list();
+  msg('Set added.'+(new Date().getMonth()==11?' 🎄':''));await loadEx();$('#ex').value=n;setMg();await onEx();list();
 };
 $('#ex').onchange=()=>{setMg();onEx()};$('#mgs').onchange=()=>{const v=$('#mgs').value;$('#mgnw').hidden=v!=='__new';gv()};$('#newbw').onchange=onEx;$('#date').onchange=list;
 
@@ -263,6 +263,11 @@ $('#smon').checked=localStorage.sm=='1';$('#smon').onchange=()=>{localStorage.sm
 $('#wsd').value=wsd();$('#wsd').onchange=()=>{localStorage.ws=$('#wsd').value;sum()};
 $('#smshow').onclick=async()=>{await sum(true);if(!$('#sm').hidden)document.querySelector('nav button[data-t=log]').click()};
 
+function xmas(){
+  const t=new Date(),d=t.getDate();let x='';
+  if(t.getMonth()==11)x=d<25?`🎄 ${25-d} day${25-d==1?'':'s'} until Christmas 🎅`:d==25?'🎅 Merry Christmas! 🎁':'🎁 Happy holidays — keep lifting! ❄️';
+  $('#xm').textContent=x;$('#xm').hidden=!x;
+}
 async function info(){$('#info').textContent=`${await db.sets.count()} sets across ${await db.exercises.count()} exercises stored on this device.`}
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
@@ -270,7 +275,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.t);
   if(b.dataset.t=='hist')hist();if(b.dataset.t=='prog')prog();if(b.dataset.t=='data')info();
 });
-$('#date').value=today();bk();
+$('#date').value=today();bk();xmas();
 loadEx().then(list).then(info).then(()=>sum());
 navigator.storage?.persist?.();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');

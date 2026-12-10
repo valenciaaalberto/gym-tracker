@@ -24,3 +24,4 @@ svg{width:100%;margin-top:12px}.t{fill:var(--mute);font-size:10px}
 li select{width:50%;margin:0;padding:6px;font-size:15px}#gw{overflow-x:auto}#gwt td{font-size:12px;vertical-align:top}#newex{margin-bottom:12px}#newex select{margin-bottom:8px}
 details{margin-top:24px;border-top:1px solid var(--line)}summary{padding:14px 0;font-weight:600;cursor:pointer}
 #rg{margin-right:16px}#gd{color:var(--mute)}
+.xm{text-align:center;padding:10px;margin-bottom:12px;border-radius:8px;font-weight:600;color:#fff;background:linear-gradient(90deg,#1f7a3d,#b3261e)}
